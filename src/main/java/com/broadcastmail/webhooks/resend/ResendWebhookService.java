@@ -5,7 +5,7 @@ import com.broadcastmail.webhooks.webhookevents.WebhookEvent;
 import com.broadcastmail.webhooks.webhookevents.WebhookEventRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.json.JsonParseException;
+import tools.jackson.core.JacksonException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -65,7 +65,7 @@ public class ResendWebhookService {
             webhookEvent.setProcessed(true);
             webhookEventRepository.save(webhookEvent);
 
-        } catch (JsonParseException _) {
+        } catch (JacksonException _) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid payload");
         }
     }

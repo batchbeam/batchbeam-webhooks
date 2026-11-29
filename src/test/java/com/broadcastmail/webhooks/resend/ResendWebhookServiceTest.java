@@ -8,7 +8,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.json.JsonParseException;
+import tools.jackson.core.exc.StreamReadException;
 import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.ObjectMapper;
 
@@ -94,7 +94,7 @@ class ResendWebhookServiceTest {
         // Given
         when(webhookEventRepository.existsByProviderEventId(SVIX_ID)).thenReturn(false);
         when(mapper.readValue(PAYLOAD, ResendWebhookEvent.class))
-                .thenThrow(new JsonParseException() {});
+                .thenThrow(new StreamReadException(null, "Unrecognized token"));
 
         // When / Then
         assertThatThrownBy(() -> resendWebhookService.process(ACCOUNT_ID, SVIX_ID, PAYLOAD))
