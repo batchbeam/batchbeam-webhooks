@@ -49,8 +49,8 @@ Note: Run broadcastmail-api first so Flyway migrations have run. Webhooks servic
 
 ## Architecture
 
-See [ARCHITECTURE.md](https://github.com/broadcastmail/.github/blob/main/ARCHITECTURE.md).
+See [ARCHITECTURE.md](https://github.com/batchbeam/.github/blob/main/ARCHITECTURE.md).
 
 ## Database schema
 
-See [DATABASE.md](https://github.com/broadcastmail/.github/blob/main/DATABASE.md).
+See [DATABASE.md](https://github.com/batchbeam/.github/blob/main/DATABASE.md).
