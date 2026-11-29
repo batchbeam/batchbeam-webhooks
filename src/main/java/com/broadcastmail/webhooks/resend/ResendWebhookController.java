@@ -15,8 +15,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/webhooks/resend")
@@ -32,8 +34,10 @@ public class ResendWebhookController {
     public ResponseEntity<Void> receive(
             @PathVariable UUID accountId,
             @RequestBody String payload,
-            @RequestHeader Map<String, String> headers
+            @RequestHeader Map<String, String> rawHeaders
     ) {
+        Map<String, String> headers = lowercaseKeys(rawHeaders);
+
         EmailProvider provider = emailProviderRepository.findByAccountId(accountId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Unknown account"));
 
@@ -51,5 +55,10 @@ public class ResendWebhookController {
         resendWebhookService.process(accountId, svixId, payload);
 
         return ResponseEntity.ok().build();
+    }
+
+    private static Map<String, String> lowercaseKeys(Map<String, String> headers) {
+        return headers.entrySet().stream()
+                .collect(Collectors.toMap(e -> e.getKey().toLowerCase(Locale.ROOT), Map.Entry::getValue, (a, b) -> a));
     }
 }
