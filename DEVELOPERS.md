@@ -1,12 +1,23 @@
-# Developing broadcastmail-webhooks
+# Developing batchbeam-webhooks
 
 ## Prerequisites
 
 - Java 25
 - Maven 3.9+
 - Docker (for Testcontainers)
-- broadcastmail-api running and DB migrated
+- batchbeam-api running and DB migrated
 - Stripe CLI (for local webhook forwarding)
+
+## GitHub Packages token
+
+`batchbeam-common` is published to GitHub Packages, which needs a token even for public packages. Create a classic
+personal access token with the `read:packages` scope (GitHub → Settings → Developer settings → Personal access
+tokens), then build with the repo's `settings.xml`:
+
+```bash
+export GITHUB_TOKEN=<your token>
+./mvnw -s settings.xml verify
+```
 
 ## Environment variables
 
@@ -39,7 +50,7 @@ To forward Stripe events locally:
 stripe listen --forward-to localhost:8082/api/v1/webhooks/stripe
 ```
 
-Note: Run broadcastmail-api first so Flyway migrations have run. Webhooks service has Flyway disabled.
+Note: Run batchbeam-api first so Flyway migrations have run. Webhooks service has Flyway disabled.
 
 ## Running tests
 
